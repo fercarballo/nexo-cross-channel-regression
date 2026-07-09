@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalVariableEntities>
+   <description>Perfil de staging. Todos los valores provienen del entorno; no hay defaults embebidos.</description>
+   <name>staging</name>
+   <tag></tag>
+   <defaultProfile>false</defaultProfile>
+   <GlobalVariableEntity>
+      <description>URL base de la API en staging.</description>
+      <initValue>System.getenv('NEXO_API_BASE_URL')</initValue>
+      <name>apiBaseUrl</name>
+   </GlobalVariableEntity>
+   <GlobalVariableEntity>
+      <description>Token bearer de la API en staging.</description>
+      <initValue>System.getenv('NEXO_API_TOKEN')</initValue>
+      <name>apiToken</name>
+   </GlobalVariableEntity>
+   <GlobalVariableEntity>
+      <description>URL base del portal web en staging.</description>
+      <initValue>System.getenv('NEXO_WEB_BASE_URL')</initValue>
+      <name>webBaseUrl</name>
+   </GlobalVariableEntity>
+   <GlobalVariableEntity>
+      <description>Usuario de prueba en staging.</description>
+      <initValue>System.getenv('NEXO_USER')</initValue>
+      <name>webUser</name>
+   </GlobalVariableEntity>
+   <GlobalVariableEntity>
+      <description>Contrasena en staging.</description>
+      <initValue>System.getenv('NEXO_PASSWORD')</initValue>
+      <name>webPassword</name>
+   </GlobalVariableEntity>
+   <GlobalVariableEntity>
+      <description>Cuenta de origen en staging.</description>
+      <initValue>System.getenv('NEXO_SOURCE_ACCOUNT')</initValue>
+      <name>sourceAccount</name>
+   </GlobalVariableEntity>
+   <GlobalVariableEntity>
+      <description>Cuenta de destino en staging.</description>
+      <initValue>System.getenv('NEXO_DESTINATION_ACCOUNT')</initValue>
+      <name>destinationAccount</name>
+   </GlobalVariableEntity>
+   <GlobalVariableEntity>
+      <description>APK de la billetera en staging.</description>
+      <initValue>System.getenv('NEXO_APP')</initValue>
+      <name>mobileApp</name>
+   </GlobalVariableEntity>
+</GlobalVariableEntities>

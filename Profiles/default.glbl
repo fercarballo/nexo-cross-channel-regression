@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalVariableEntities>
+   <description>Perfil por defecto (entorno local). Los valores sensibles se toman del entorno; los defaults son valores locales NO secretos.</description>
+   <name>default</name>
+   <tag></tag>
+   <defaultProfile>true</defaultProfile>
+   <GlobalVariableEntity>
+      <description>URL base de nexo-transfer-api.</description>
+      <initValue>System.getenv('NEXO_API_BASE_URL') ?: 'http://localhost:8080'</initValue>
+      <name>apiBaseUrl</name>
+   </GlobalVariableEntity>
+   <GlobalVariableEntity>
+      <description>Token bearer de la API. NUNCA versionar un token real: se toma del entorno.</description>
+      <initValue>System.getenv('NEXO_API_TOKEN') ?: 'tok-ana-local-dev'</initValue>
+      <name>apiToken</name>
+   </GlobalVariableEntity>
+   <GlobalVariableEntity>
+      <description>URL base del portal web Nexo.</description>
+      <initValue>System.getenv('NEXO_WEB_BASE_URL') ?: 'http://localhost:8000'</initValue>
+      <name>webBaseUrl</name>
+   </GlobalVariableEntity>
+   <GlobalVariableEntity>
+      <description>Usuario de prueba ficticio.</description>
+      <initValue>System.getenv('NEXO_USER') ?: 'ana'</initValue>
+      <name>webUser</name>
+   </GlobalVariableEntity>
+   <GlobalVariableEntity>
+      <description>Contrasena del usuario de prueba ficticio. En entornos reales viene del entorno.</description>
+      <initValue>System.getenv('NEXO_PASSWORD') ?: 'ana123'</initValue>
+      <name>webPassword</name>
+   </GlobalVariableEntity>
+   <GlobalVariableEntity>
+      <description>Cuenta de origen ficticia.</description>
+      <initValue>'acc-ana-001'</initValue>
+      <name>sourceAccount</name>
+   </GlobalVariableEntity>
+   <GlobalVariableEntity>
+      <description>Cuenta de destino ficticia.</description>
+      <initValue>'acc-luis-001'</initValue>
+      <name>destinationAccount</name>
+   </GlobalVariableEntity>
+   <GlobalVariableEntity>
+      <description>Ruta al APK de la billetera. No se versiona.</description>
+      <initValue>System.getenv('NEXO_APP') ?: 'apps/nexo-wallet.apk'</initValue>
+      <name>mobileApp</name>
+   </GlobalVariableEntity>
+</GlobalVariableEntities>

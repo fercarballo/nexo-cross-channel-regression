@@ -1,0 +1,23 @@
+# Katalon
+Reports/
+Libs/
+bin/
+.classpath
+.project
+.settings/
+Include/config/
+
+# APKs / binarios
+*.apk
+apps/
+
+# Env / secretos
+.env
+
+# IDE / SO
+.idea/
+.vscode/
+.DS_Store
+
+# Python
+__pycache__/

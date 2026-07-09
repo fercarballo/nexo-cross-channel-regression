@@ -1,0 +1,36 @@
+# Pipeline — GitLab CI (definición portable para entornos GitLab).
+#
+# La ejecución REAL de CI corre en GitHub Actions (el repo se aloja en GitHub). Este archivo
+# documenta el pipeline equivalente; no se ejecuta automáticamente sobre el mismo commit.
+#
+# El job `validate` no necesita licencia. El job `katalon-smoke` queda MANUAL: requiere un runner
+# con Katalon Runtime Engine y la variable protegida KATALON_API_KEY.
+stages:
+  - validate
+  - smoke
+
+validate:
+  stage: validate
+  image: python:3.12-slim
+  script:
+    - python3 tools/validate_katalon.py
+
+# Requiere licencia comercial de KRE. Nunca automático.
+katalon-smoke:
+  stage: smoke
+  when: manual
+  allow_failure: true
+  image: katalonstudio/katalon:latest
+  variables:
+    NEXO_API_BASE_URL: "http://api:8080"
+  script:
+    - katalonc
+      -projectPath="$CI_PROJECT_DIR/Nexo Cross Channel.prj"
+      -testSuitePath="Test Suites/Smoke Cross Channel"
+      -executionProfile="staging"
+      -browserType="Chrome"
+      -apiKey="$KATALON_API_KEY"
+  artifacts:
+    when: always
+    paths:
+      - Reports/

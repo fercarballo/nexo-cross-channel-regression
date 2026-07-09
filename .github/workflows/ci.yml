@@ -1,0 +1,27 @@
+# Ejecutor real de CI (el repositorio se aloja en GitHub).
+#
+# IMPORTANTE: este pipeline NO ejecuta la suite de Katalon — Katalon Runtime Engine requiere una
+# licencia comercial. Lo que sí hace, y es un gate real, es validar la INTEGRIDAD del proyecto
+# Katalon (referencias, objetos, variables, XML, secretos). Ver docs/adr/ADR-002.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    name: Integridad del proyecto Katalon
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validar proyecto Katalon (gate)
+        run: python3 tools/validate_katalon.py

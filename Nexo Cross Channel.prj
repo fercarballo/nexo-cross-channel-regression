@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project>
+   <description>Smoke de journeys de negocio cross-channel (API, Web, Mobile) del ecosistema Nexo Finanzas.</description>
+   <name>Nexo Cross Channel</name>
+   <tag>smoke,cross-channel</tag>
+   <folderPathList/>
+   <uuid>a1b2c3d4-0001-4000-8000-000000000001</uuid>
+</Project>
